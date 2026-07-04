@@ -1,0 +1,431 @@
+{
+  "monthlyTotals": {
+    "1": 52,
+    "2": 674,
+    "3": 684,
+    "4": 2838,
+    "5": 70,
+    "6": 1078,
+    "7": 2566,
+    "8": 1898,
+    "9": 3029,
+    "10": null,
+    "11": null,
+    "12": null
+  },
+  "unconfirmedNote": "10月・11月は帝国データバンクの月別詳細が未判明（1〜11月累計は14,902品目）。12月は調査待ち。",
+  "monthSubtitles": {
+    "1": "年明けはドレッシング類など一部の値上げにとどまり、2026年で最も少ない月。",
+    "2": "料理酒やジュースなど酒類・飲料が中心。チョコレート菓子やシリアルも対象に。",
+    "3": "冷凍食品やお茶などが値上げ。5カ月連続で単月1,000品目を下回る落ち着いた月。",
+    "4": "年度替わりに集中し、2026年で最も値上げ品目数が多い月に。酒類・マヨネーズ類が中心。",
+    "5": "月間70品目と2026年で最少。お菓子・はるさめなど小規模な改定にとどまる。",
+    "6": "調味料・加工食品を中心に前月から急増。中東情勢による資材高が表面化し始める。",
+    "7": "パン・即席麺・ハムソーセージなど食卓に直結する品目で大手が一斉に値上げ。",
+    "8": "加工食品を中心に高水準が続く。中東情勢による資材・物流コストの影響が拡大。",
+    "9": "2026年で最多の単月。加工食品・調味料・酒類・飲料まで幅広く値上げが集中。",
+    "10": "データ未確定。",
+    "11": "データ未確定。",
+    "12": "データ未確定。"
+  },
+  "categoryTotalsByMonth": {
+    "2": [
+      [
+        "酒類・飲料",
+        298
+      ],
+      [
+        "加工食品",
+        283
+      ],
+      [
+        "菓子",
+        57
+      ]
+    ],
+    "4": [
+      [
+        "調味料",
+        1514
+      ],
+      [
+        "加工食品",
+        609
+      ],
+      [
+        "酒類・飲料",
+        369
+      ]
+    ],
+    "6": [
+      [
+        "調味料",
+        450
+      ],
+      [
+        "加工食品",
+        304
+      ]
+    ],
+    "7": [
+      [
+        "加工食品",
+        1084
+      ],
+      [
+        "パン",
+        1078
+      ]
+    ],
+    "9": [
+      [
+        "加工食品",
+        3029
+      ]
+    ]
+  },
+  "itemsByMonth": {
+    "1": [
+      {
+        "date": "1月",
+        "category": "調味料",
+        "product": "ドレッシング各種（日清ドレッシングダイエット、アマニ油ドレッシングなど）",
+        "maker": "日清オイリオグループ",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://neage.hateblo.jp/entry/2026/04/10/130630",
+        "sourceName": "値上げまとめサイト"
+      }
+    ],
+    "2": [
+      {
+        "date": "2月",
+        "category": "酒類・飲料",
+        "product": "料理酒・野菜ジュースなど（分野合計298品目）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/fcbd8468dcc548c5ab6262b2ff3a74fc/20260130_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E5%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B42%E6%9C%88%EF%BC%89.pdf",
+        "sourceName": "帝国データバンク（2026年2月調査）"
+      },
+      {
+        "date": "2月",
+        "category": "菓子",
+        "product": "チョコレート菓子・シリアル製品（分野合計57品目）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/fcbd8468dcc548c5ab6262b2ff3a74fc/20260130_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E5%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B42%E6%9C%88%EF%BC%89.pdf",
+        "sourceName": "帝国データバンク（2026年2月調査）"
+      }
+    ],
+    "3": [
+      {
+        "date": "3月",
+        "category": "加工食品",
+        "product": "冷凍食品・お茶など（月合計684品目）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "原材料高・コメ価格高騰の波及",
+        "sourceUrl": "https://h-bid.jp/2026-price-increase-list/",
+        "sourceName": "暮らしの設備ガイド"
+      }
+    ],
+    "4": [
+      {
+        "date": "4/1",
+        "category": "加工食品",
+        "product": "「カップヌードル」レギュラーサイズ（希望小売価格）",
+        "maker": "日清食品",
+        "rate": "5〜11%",
+        "oldPrice": "236円",
+        "newPrice": "248円",
+        "delta": "+12円 (+5%)",
+        "reason": "原材料高（パーム油・コメ等）・包装資材・物流費",
+        "sourceUrl": "https://www.nissin.com/jp/company/news/13563/",
+        "sourceName": "日清食品グループ ニュースリリース"
+      },
+      {
+        "date": "4月",
+        "category": "調味料",
+        "product": "食用油（家庭用）",
+        "maker": "昭和産業",
+        "rate": "15%以上",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.nippon.com/ja/japan-data/h02753/",
+        "sourceName": "nippon.com"
+      },
+      {
+        "date": "4月",
+        "category": "調味料",
+        "product": "食用油（家庭用・キャノーラ油など）",
+        "maker": "Jオイルミルズ",
+        "rate": "9〜14%",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.nippon.com/ja/japan-data/h02753/",
+        "sourceName": "nippon.com"
+      },
+      {
+        "date": "4月",
+        "category": "調味料",
+        "product": "マヨネーズ・ドレッシング類（分野合計1,514品目、月内最多）",
+        "maker": "味の素・キユーピー 他各社",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.nippon.com/ja/japan-data/h02753/",
+        "sourceName": "nippon.com"
+      }
+    ],
+    "5": [
+      {
+        "date": "5月",
+        "category": "菓子",
+        "product": "チョコレート菓子・はるさめなど（月合計70品目、2026年最少）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/ead795687e2449379a83909e358323d0/20260430_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E5%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B45%E6%9C%88%EF%BC%89.pdf",
+        "sourceName": "帝国データバンク（2026年5月調査）"
+      }
+    ],
+    "6": [
+      {
+        "date": "6/1",
+        "category": "加工食品",
+        "product": "納豆製品 全商品",
+        "maker": "タカノフーズ（おかめ納豆）",
+        "rate": "+15%",
+        "reason": "原材料高・資材高",
+        "sourceUrl": "https://www.nikkei.com/article/DGXZQOUC289Z60Y6A520C2000000/",
+        "sourceName": "日本経済新聞"
+      },
+      {
+        "date": "6月",
+        "category": "調味料",
+        "product": "「金のつぶ」シリーズなど",
+        "maker": "ミツカン",
+        "rate": "最大+20%",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.nikkei.com/article/DGXZQOUC289Z60Y6A520C2000000/",
+        "sourceName": "日本経済新聞"
+      },
+      {
+        "date": "6/1",
+        "category": "加工食品",
+        "product": "即席袋めん・カップめん・カップスープ 約80品目",
+        "maker": "明星食品",
+        "rate": "6〜10%",
+        "reason": "原材料高・物流費・人件費",
+        "sourceUrl": "https://www.pricey.jp/web/articles/4451",
+        "sourceName": "プライシー"
+      },
+      {
+        "date": "6/1",
+        "category": "菓子",
+        "product": "ポテトチップス14品・じゃがビー3品 計17品",
+        "maker": "カルビー",
+        "rate": "5〜30%",
+        "oldPrice": "280円前後",
+        "newPrice": "370円前後",
+        "delta": "約+90円（じゃがビー）",
+        "reason": "じゃがいも等原料高",
+        "sourceUrl": "https://www.pricey.jp/web/articles/4639",
+        "sourceName": "プライシー"
+      },
+      {
+        "date": "6/1",
+        "category": "調味料",
+        "product": "スナックスープ10品種・「Rumic」2品種 計12品",
+        "maker": "味の素",
+        "rate": "ー",
+        "reason": "トマト等原材料高・加工費・包材費",
+        "sourceUrl": "https://www.pricey.jp/web/articles/4451",
+        "sourceName": "プライシー"
+      },
+      {
+        "date": "6/1",
+        "category": "調味料",
+        "product": "家庭用調味料 7品目",
+        "maker": "キユーピー",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://www.pricey.jp/web/articles/4451",
+        "sourceName": "プライシー"
+      },
+      {
+        "date": "6/1",
+        "category": "調味料",
+        "product": "スパイス・加工食品 407品目",
+        "maker": "ハウス ギャバン",
+        "rate": "非公開",
+        "reason": "原材料高・光熱費・物流費",
+        "sourceUrl": "https://www.pricey.jp/web/articles/4451",
+        "sourceName": "プライシー"
+      }
+    ],
+    "7": [
+      {
+        "date": "7/1",
+        "category": "パン",
+        "product": "食パン・菓子パン・和洋菓子など306品目（ロイヤルブレッド、ダブルソフト、超芳醇 等）",
+        "maker": "山崎製パン",
+        "rate": "平均5.6〜6.6%",
+        "reason": "小麦粉など原料高・物流費・包装資材費",
+        "sourceUrl": "https://www.pricey.jp/web/articles/5236",
+        "sourceName": "プライシー"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "ハム・ソーセージ・調理加工食品 計220品目",
+        "maker": "伊藤ハム米久ホールディングス",
+        "rate": "5〜30%",
+        "reason": "原材料高",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "ハム・ソーセージ、調理加工食品 約200品目",
+        "maker": "丸大食品",
+        "rate": "ー",
+        "reason": "原材料高・資材高",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "即席カップ麺・即席ワンタン",
+        "maker": "東洋水産",
+        "rate": "ー",
+        "reason": "原材料高・物流費",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "即席カップ麺",
+        "maker": "サンヨー食品",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "即席カップめん",
+        "maker": "エースコック",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7/1",
+        "category": "加工食品",
+        "product": "家庭用加工食品 計55品目",
+        "maker": "Umios",
+        "rate": "ー",
+        "reason": "原材料高・資材高",
+        "sourceUrl": "https://edenred.jp/article/productivity/294/",
+        "sourceName": "Edenred"
+      },
+      {
+        "date": "7月",
+        "category": "洋菓子",
+        "product": "モンブラン、バナナオムレット、絹ごし杏仁マンゴー 等",
+        "maker": "千疋屋総本店",
+        "rate": "ー",
+        "oldPrice": "1,080円",
+        "newPrice": "1,188円",
+        "delta": "+108円 (+10%)",
+        "reason": "原材料高",
+        "sourceUrl": "https://neage.hateblo.jp/entry/2026/03/19/170127",
+        "sourceName": "値上げまとめサイト"
+      },
+      {
+        "date": "7月",
+        "category": "飲料",
+        "product": "乳酸菌飲料「ピルクル」65ml×10本入り 等",
+        "maker": "日清ヨーク",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://neage.hateblo.jp/entry/2026/03/19/170127",
+        "sourceName": "値上げまとめサイト"
+      },
+      {
+        "date": "7月",
+        "category": "酒類",
+        "product": "本格焼酎（芋・米、黒霧島など）",
+        "maker": "霧島酒造",
+        "rate": "ー",
+        "reason": "原材料高（3年10か月ぶりの改定）",
+        "sourceUrl": "https://h-bid.jp/july-2026-price-increase-list/",
+        "sourceName": "暮らしの設備ガイド"
+      }
+    ],
+    "8": [
+      {
+        "date": "8月",
+        "category": "加工食品",
+        "product": "冷凍食品・パック米飯・缶詰など（月合計1,898品目）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "中東情勢によるナフサ高・資材高",
+        "sourceUrl": "https://www.tdb.co.jp/report/economic/20260630-neage26y07/",
+        "sourceName": "帝国データバンク（2026年7月調査）"
+      }
+    ],
+    "9": [
+      {
+        "date": "9/1",
+        "category": "菓子",
+        "product": "ポテトチップス7品・じゃがりこ18品 計25品（コンビニ限定「ポテトチップス うすしお味70g」含む）",
+        "maker": "カルビー",
+        "rate": "ポテチ5〜10%／じゃがりこ3〜10%",
+        "reason": "じゃがいも原料高・物流費・人件費",
+        "sourceUrl": "https://www.fptrendy.com/2026/05/15/calbee-potatochips-price-hike-2026/",
+        "sourceName": "食品新聞系メディア"
+      },
+      {
+        "date": "9月",
+        "category": "飲料",
+        "product": "豆乳",
+        "maker": "キッコーマン",
+        "rate": "ー",
+        "reason": "原材料高",
+        "sourceUrl": "https://neage.hateblo.jp/entry/2026/05/04/180832",
+        "sourceName": "値上げまとめサイト"
+      },
+      {
+        "date": "9月",
+        "category": "酒類",
+        "product": "ワイン（おいしい酸化防止剤無添加ワインなど）",
+        "maker": "メルシャン",
+        "rate": "ー",
+        "reason": "原材料高・輸入コスト上昇",
+        "sourceUrl": "https://neage.hateblo.jp/entry/2026/05/04/180832",
+        "sourceName": "値上げまとめサイト"
+      },
+      {
+        "date": "9月",
+        "category": "加工食品",
+        "product": "冷凍食品・パック米飯・缶詰・即席麺など（月合計3,029品目、2026年内最多）",
+        "maker": "各社",
+        "rate": "ー",
+        "reason": "原材料高・資材高・物流費",
+        "sourceUrl": "https://www.tdb.co.jp/report/economic/20260630-neage26y07/",
+        "sourceName": "帝国データバンク（2026年7月調査）"
+      }
+    ],
+    "10": [],
+    "11": [],
+    "12": []
+  },
+  "lastUpdated": "2026-07-04",
+  "cumulativeNote": "1〜11月累計は14,902品目（帝国データバンク調べ）。10月・11月の月別詳細および12月分は未判明。"
+}

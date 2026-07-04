@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>値上げ帖 ― 食品価格改定カレンダー 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+
+:root{
+  --paper: #efe9da;
+  --paper-dark: #e2d9c2;
+  --paper-line: rgba(36,49,63,0.10);
+  --ink: #26333f;
+  --ink-soft: #626b72;
+  --ink-faint: #8b9198;
+  --stamp: #a5362a;
+  --stamp-deep: #7c2620;
+  --stamp-soft: rgba(165,54,42,0.10);
+  --gold: #96763a;
+  --up: #a5362a;
+  --down: #3f6b52;
+  --shadow: 0 10px 30px rgba(38,51,63,0.12);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+
+body{
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 28px;
+  padding: 8px 4px 30px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.hero-text .eyebrow{
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.hero-text h1{
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 0 0 10px;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.hero-text p{
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.9;
+  max-width: 46ch;
+}
+
+.stamp-wrap{
+  position: relative;
+  width: 168px;
+  height: 168px;
+  flex: none;
+}
+.stamp{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid var(--stamp);
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  color: var(--stamp);
+  transform: rotate(-7deg) scale(1);
+  filter: drop-shadow(0 0 0 var(--stamp));
+  position: relative;
+  animation: stampdown 480ms cubic-bezier(.2,1.6,.4,1);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(165,54,42,0.06), transparent 60%);
+}
+.stamp::before{
+  content:"";
+  position:absolute; inset:-5px;
+  border-radius:50%;
+  border: 1px solid var(--stamp);
+  opacity:.55;
+}
+.stamp .stamp-label{
+  font-family:'Shippori Mincho', serif;
+  font-size: 12px;
+  letter-spacing: .18em;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.stamp .stamp-count{
+  font-family:'Zen Kaku Gothic New', sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  line-height:1;
+}
+.stamp .stamp-unit{
+  font-size: 11px;
+  font-weight:700;
+  margin-top:3px;
+  letter-spacing:.05em;
+}
+@keyframes stampdown{
+  0%{ transform: rotate(-7deg) scale(2.4); opacity:0; }
+  60%{ transform: rotate(-7deg) scale(0.92); opacity:1; }
+  100%{ transform: rotate(-7deg) scale(1); }
+}
+
+/* ---------- YEAR STRIP ---------- */
+.year-strip{
+  margin-bottom: 34px;
+}
+.year-strip .label-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom: 10px;
+}
+.year-strip .label-row h2{
+  font-family:'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin:0;
+  letter-spacing:.04em;
+}
+.year-strip .label-row .note{
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.bars{
+  display:flex;
+  align-items:flex-end;
+  gap: 8px;
+  height: 130px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--ink);
+}
+.bar-col{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  height:100%;
+  cursor:pointer;
+  position:relative;
+}
+.bar-col .bar{
+  width: 100%;
+  max-width: 40px;
+  background: var(--ink-faint);
+  border-radius: 3px 3px 0 0;
+  transition: background 150ms, transform 150ms;
+}
+.bar-col.unconfirmed .bar{
+  background: repeating-linear-gradient(45deg, var(--paper-dark), var(--paper-dark) 4px, var(--ink-faint) 4px, var(--ink-faint) 5px);
+  opacity:.6;
+}
+.bar-col.active .bar{ background: var(--stamp); }
+.bar-col:hover .bar{ background: var(--gold); }
+.bar-col .m-label{
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.bar-col.active .m-label{ color: var(--stamp); font-weight:800; }
+.bar-col .tip{
+  position:absolute;
+  bottom: 100%;
+  margin-bottom: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 120ms;
+}
+.bar-col:hover .tip{ opacity:1; }
+
+/* ---------- MONTH PANEL ---------- */
+.month-panel{
+  background: #f7f3e8;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 28px 30px 8px;
+  margin-bottom: 30px;
+  position:relative;
+  overflow:hidden;
+}
+.month-panel::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0;
+  width: 44px;
+  background: repeating-linear-gradient(180deg, transparent 0 20px, var(--paper-line) 20px 21px);
+  border-right: 1px dashed var(--paper-line);
+}
+.month-head{
+  display:flex;
+  align-items:baseline;
+  gap: 16px;
+  flex-wrap:wrap;
+  padding-left: 44px;
+  margin-bottom: 6px;
+}
+.month-head .mnum{
+  font-family:'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: 34px;
+}
+.month-head .mtotal{
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.month-head .mtotal strong{
+  color: var(--stamp);
+  font-size: 20px;
+  font-weight: 900;
+}
+.month-head .mdelta{
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.mdelta.up{ background: var(--stamp-soft); color: var(--up); }
+.mdelta.down{ background: rgba(63,107,82,0.12); color: var(--down); }
+.mdelta.flat{ background: var(--paper-dark); color: var(--ink-soft); }
+
+.month-sub{
+  padding-left: 44px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
+}
+
+.tally{
+  padding-left: 44px;
+  margin-bottom: 22px;
+}
+.tally-row{
+  display:grid;
+  grid-template-columns: 90px 1fr 46px;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+}
+.tally-row .cname{ color: var(--ink-soft); }
+.tally-row .ctrack{
+  height: 9px;
+  background: var(--paper-dark);
+  border-radius: 5px;
+  overflow:hidden;
+}
+.tally-row .cfill{
+  height:100%;
+  background: linear-gradient(90deg, var(--gold), var(--stamp));
+  border-radius: 5px;
+}
+.tally-row .cnum{ text-align:right; color: var(--ink-soft); font-weight:700; }
+
+.ledger-list{
+  list-style:none;
+  margin:0 0 6px; padding: 0 0 0 44px;
+  border-top: 1px solid var(--ink-faint);
+}
+.ledger-item{
+  display:grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px dashed var(--paper-line);
+  align-items:start;
+}
+.ledger-item .date{
+  font-family:'Shippori Mincho', serif;
+  font-weight:700;
+  color: var(--ink-soft);
+  font-size: 13px;
+  padding-top:2px;
+}
+.ledger-item .body .cat{
+  display:inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-bottom: 6px;
+  letter-spacing: .03em;
+}
+.ledger-item .body .product{
+  font-weight: 700;
+  font-size: 14.5px;
+  margin: 0 0 3px;
+}
+.ledger-item .body .maker{
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0 0 3px;
+}
+.ledger-item .body .reason{
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin:0;
+}
+.ledger-item .rate{
+  font-weight: 900;
+  color: var(--stamp);
+  font-size: 16px;
+  white-space: nowrap;
+  padding-top: 2px;
+  text-align: right;
+}
+.rate-badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 4px;
+  font-weight: 900;
+  color: var(--stamp);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.rate-badge .arrow{ font-size: 13px; }
+.rate-unknown{
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.price-tag{
+  text-align:right;
+  min-width: 96px;
+}
+.price-tag .old{
+  display:block;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--stamp);
+  margin-bottom: 1px;
+}
+.price-tag .new{
+  display:block;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--stamp);
+  line-height:1.15;
+}
+.price-tag .new .arrow{
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-right: 3px;
+  font-weight: 700;
+}
+.price-tag .delta{
+  display:block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(150,118,58,0.12);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.ledger-item .src{
+  display:block;
+  margin-top: 6px;
+  font-size: 10.5px;
+  text-align: right;
+}
+.ledger-item .src a{
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--ink-faint);
+}
+.ledger-item .src a:hover{ color: var(--stamp); border-bottom-color: var(--stamp); }
+.empty-note{
+  padding: 20px 4px 26px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+
+/* ---------- SOURCES / FOOTER ---------- */
+.sources{
+  border-top: 2px solid var(--ink);
+  padding-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+.sources h3{
+  font-family:'Shippori Mincho', serif;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.sources a{ color: var(--stamp); text-decoration: none; border-bottom: 1px solid var(--stamp-soft); }
+.sources a:hover{ border-bottom-color: var(--stamp); }
+.sources .disclaimer{
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--stamp-soft);
+  border-left: 3px solid var(--stamp);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.foot-note{
+  margin-top: 22px;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+}
+
+@media (max-width: 620px){
+  .hero{ flex-direction: column; align-items:flex-start; }
+  .stamp-wrap{ align-self:center; }
+  .bars{ gap:4px; }
+  .month-panel::before{ display:none; }
+  .month-head, .month-sub, .tally, .ledger-list{ padding-left: 4px; }
+  .ledger-item{ grid-template-columns: 1fr; }
+  .ledger-item .rate{ padding-top:0; }
+}
+
+:focus-visible{ outline: 2px solid var(--stamp); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){
+  .stamp{ animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">値上げ帖 2026</p>
+      <h1>今月、何が値上がりした？</h1>
+      <p>帝国データバンク「食品主要195社」価格改定動向調査などをもとに、食品の値上げを月ごとの帳面につけていくサイトです。月をクリックすると、その月の値上げ品目と理由がわかります。</p>
+    </div>
+    <div class="stamp-wrap">
+      <div class="stamp" id="heroStamp">
+        <div class="stamp-label" id="stampMonthLabel">7月</div>
+        <div class="stamp-count" id="stampCount">2566</div>
+        <div class="stamp-unit">品目 値上げ</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="year-strip">
+    <div class="label-row">
+      <h2>2026年 月別 値上げ品目数</h2>
+      <span class="note">帝国データバンク調べ／クリックで月を切替</span>
+    </div>
+    <div class="bars" id="barsRow"></div>
+  </section>
+
+  <section class="month-panel">
+    <div class="month-head">
+      <span class="mnum" id="panelMonth">7月</span>
+      <span class="mtotal">値上げ <strong id="panelTotal">2,566</strong> 品目</span>
+      <span class="mdelta" id="panelDelta">前月比 +138%</span>
+    </div>
+    <p class="month-sub" id="panelSub"></p>
+
+    <div class="tally" id="tallyBox"></div>
+
+    <ul class="ledger-list" id="ledgerList"></ul>
+    <p class="empty-note" id="emptyNote" style="display:none;">この月の個別品目データはまだ登録されていません。帝国データバンクの月次レポートを確認して追加してください。</p>
+  </section>
+
+  <section class="sources">
+    <h3>出典・データについて</h3>
+    <p>
+      月別の値上げ品目数および分野別データは、株式会社帝国データバンク「食品主要195社」価格改定動向調査（2026年各月版）を参照しています。個別の値上げ品目・値上げ率・値上げ理由は、各社の発表内容や下記の報道をもとに主要なものを抜粋しています。品目数はいずれも速報値のため、後日の調査で修正されることがあります（各月のカードにも個別の出典リンクを付けています）。
+    </p>
+
+    <h3 style="margin-top:20px;">帝国データバンク 月次レポート</h3>
+    <p>
+      <a href="https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/fcbd8468dcc548c5ab6262b2ff3a74fc/20260130_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E5%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B42%E6%9C%88%EF%BC%89.pdf" target="_blank" rel="noopener">2026年2月版</a>／
+      <a href="https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/ead795687e2449379a83909e358323d0/20260430_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E5%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B45%E6%9C%88%EF%BC%89.pdf" target="_blank" rel="noopener">2026年5月版</a>／
+      <a href="https://www.tdb.co.jp/report/economic/20260529-neage26y06/" target="_blank" rel="noopener">2026年6月版</a>／
+      <a href="https://www.tdb.co.jp/report/economic/20260630-neage26y07/" target="_blank" rel="noopener">2026年7月版</a>
+    </p>
+
+    <h3 style="margin-top:20px;">報道・メーカー発表</h3>
+    <p>
+      <a href="https://www.nikkei.com/article/DGXZQOUC289Z60Y6A520C2000000/" target="_blank" rel="noopener">日本経済新聞（7月食品値上げ2,566品目）</a>／
+      <a href="https://www.nippon.com/ja/japan-data/h02753/" target="_blank" rel="noopener">nippon.com（4月食品値上げ2,798品目）</a>／
+      <a href="https://www.nissin.com/jp/company/news/13563/" target="_blank" rel="noopener">日清食品グループ プレスリリース</a>／
+      <a href="https://www.pricey.jp/web/articles/4451" target="_blank" rel="noopener">プライシー（2026年6月値上げまとめ）</a>／
+      <a href="https://www.pricey.jp/web/articles/5236" target="_blank" rel="noopener">プライシー（2026年7月値上げまとめ）</a>／
+      <a href="https://www.pricey.jp/web/articles/4639" target="_blank" rel="noopener">プライシー（カルビー値上げまとめ）</a>／
+      <a href="https://edenred.jp/article/productivity/294/" target="_blank" rel="noopener">Edenred（2026年7月値上げまとめ）</a>／
+      <a href="https://www.fptrendy.com/2026/05/15/calbee-potatochips-price-hike-2026/" target="_blank" rel="noopener">カルビー9月値上げ関連記事</a>／
+      <a href="https://neage.hateblo.jp/" target="_blank" rel="noopener">値上げまとめサイト</a>／
+      <a href="https://h-bid.jp/2026-price-increase-list/" target="_blank" rel="noopener">暮らしの設備ガイド（2026年値上げ総まとめ）</a>
+    </p>
+
+    <div class="disclaimer" id="cumulativeNote">
+      データを読み込んでいます…
+    </div>
+    <p class="foot-note" id="footNote">最終更新：読み込み中…</p>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   データは data/data.json から読み込みます。
+   自動更新の仕組みは scripts/fetch_tdb.py と
+   .github/workflows/update-data.yml を参照してください。
+   手動で直す場合は data/data.json を直接編集してください。
+   ============================================================ */
+
+let monthlyTotals = {};
+let unconfirmedNote = "";
+let monthSubtitles = {};
+let categoryTotalsByMonth = {};
+let itemsByMonth = {};
+
+const monthNames = ["","1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+let activeMonth = 7;
+
+function fmt(n){ return n === null || n === undefined ? "?" : n.toLocaleString("ja-JP"); }
+
+async function loadData(){
+  try{
+    const res = await fetch("data/data.json", { cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    monthlyTotals = {};
+    Object.keys(d.monthlyTotals || {}).forEach(k => monthlyTotals[k] = d.monthlyTotals[k]);
+    unconfirmedNote = d.unconfirmedNote || "";
+    monthSubtitles = d.monthSubtitles || {};
+    categoryTotalsByMonth = d.categoryTotalsByMonth || {};
+    itemsByMonth = d.itemsByMonth || {};
+
+    // 直近でデータがある月を初期表示に
+    const monthsWithData = Object.keys(monthlyTotals).filter(m => monthlyTotals[m] !== null).map(Number);
+    activeMonth = monthsWithData.length ? Math.max(...monthsWithData) : 1;
+
+    const footNote = document.getElementById("footNote");
+    if(footNote && d.lastUpdated){ footNote.textContent = "最終更新：" + d.lastUpdated + "（data/data.json より）"; }
+    const cumNote = document.getElementById("cumulativeNote");
+    if(cumNote && d.cumulativeNote){ cumNote.textContent = d.cumulativeNote; }
+
+    renderBars();
+    setMonth(activeMonth);
+  } catch(err){
+    console.error("データの読み込みに失敗しました", err);
+    const panel = document.querySelector(".month-panel");
+    if(panel){
+      panel.innerHTML = '<p style="padding:20px;color:#a5362a;">データファイル（data/data.json）を読み込めませんでした。ローカルで開いている場合はブラウザのセキュリティ制限が原因の可能性があります。簡易サーバー（例：<code>python3 -m http.server</code>）を使って開くか、GitHub Pages 等で公開してから開いてください。</p>';
+    }
+  }
+}
+
+function renderBars(){
+  const row = document.getElementById("barsRow");
+  row.innerHTML = "";
+  const max = Math.max(...Object.values(monthlyTotals).filter(v => typeof v === "number"));
+  for(let m=1; m<=12; m++){
+    const val = monthlyTotals[m];
+    const col = document.createElement("div");
+    col.className = "bar-col" + (m===activeMonth ? " active" : "") + (val===null ? " unconfirmed" : "");
+    col.setAttribute("role","button");
+    col.setAttribute("tabindex","0");
+    col.setAttribute("aria-label", monthNames[m] + " " + (val===null ? "未確定" : fmt(val)+"品目"));
+
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.textContent = val===null ? (monthNames[m]+"：未確定") : (monthNames[m]+"："+fmt(val)+"品目");
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const h = val===null ? 16 : Math.max(6, (val/max)*118);
+    bar.style.height = h + "px";
+
+    const label = document.createElement("div");
+    label.className = "m-label";
+    label.textContent = m + "";
+
+    col.appendChild(tip);
+    col.appendChild(bar);
+    col.appendChild(label);
+    col.addEventListener("click", () => setMonth(m));
+    col.addEventListener("keydown", (e) => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setMonth(m); } });
+    row.appendChild(col);
+  }
+}
+
+function renderTally(m){
+  const box = document.getElementById("tallyBox");
+  box.innerHTML = "";
+  const data = categoryTotalsByMonth[m];
+  if(!data){ return; }
+  const max = Math.max(...data.map(d => d[1]));
+  data.forEach(([name, val]) => {
+    const row = document.createElement("div");
+    row.className = "tally-row";
+    row.innerHTML = `
+      <div class="cname">${name}</div>
+      <div class="ctrack"><div class="cfill" style="width:${Math.max(4,(val/max)*100)}%"></div></div>
+      <div class="cnum">${fmt(val)}</div>
+    `;
+    box.appendChild(row);
+  });
+}
+
+function renderLedger(m){
+  const list = document.getElementById("ledgerList");
+  const emptyNote = document.getElementById("emptyNote");
+  list.innerHTML = "";
+  const items = itemsByMonth[m] || [];
+  if(items.length === 0){
+    emptyNote.style.display = "block";
+    return;
+  }
+  emptyNote.style.display = "none";
+  items.forEach(it => {
+    const li = document.createElement("li");
+    li.className = "ledger-item";
+    const srcHtml = it.sourceUrl
+      ? `<span class="src"><a href="${it.sourceUrl}" target="_blank" rel="noopener">出典：${it.sourceName || "記事を見る"}</a></span>`
+      : "";
+
+    let rateHtml;
+    if(it.oldPrice && it.newPrice){
+      rateHtml = `
+        <div class="price-tag">
+          <span class="old">${it.oldPrice}</span>
+          <span class="new"><span class="arrow">▲</span>${it.newPrice}</span>
+          ${it.delta ? `<span class="delta">${it.delta}</span>` : ""}
+        </div>`;
+    } else if(it.rate && it.rate !== "ー" && it.rate !== "非公開"){
+      rateHtml = `<span class="rate-badge"><span class="arrow">▲</span>${it.rate}</span>`;
+    } else {
+      rateHtml = `<span class="rate-unknown">${it.rate === "非公開" ? "改定率非公表" : "詳細未公表"}</span>`;
+    }
+
+    li.innerHTML = `
+      <div class="date">${it.date}</div>
+      <div class="body">
+        <span class="cat">${it.category}</span>
+        <p class="product">${it.product}</p>
+        <p class="maker">${it.maker}</p>
+        <p class="reason">値上げ理由：${it.reason}</p>
+        ${srcHtml}
+      </div>
+      <div class="rate">${rateHtml}</div>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function computeDelta(m){
+  const prev = m===1 ? null : monthlyTotals[m-1];
+  const curr = monthlyTotals[m];
+  if(curr===null) return {text:"データ未確定", cls:"flat"};
+  if(prev===null || prev===undefined || prev===0) return {text:"前月比データなし", cls:"flat"};
+  const diff = ((curr-prev)/prev)*100;
+  const sign = diff>=0 ? "+" : "";
+  return { text: `前月比 ${sign}${diff.toFixed(0)}%`, cls: diff>0 ? "up" : diff<0 ? "down" : "flat" };
+}
+
+function setMonth(m){
+  activeMonth = m;
+  const total = monthlyTotals[m];
+
+  document.getElementById("stampMonthLabel").textContent = monthNames[m];
+  document.getElementById("stampCount").textContent = total===null ? "?" : fmt(total);
+
+  document.getElementById("panelMonth").textContent = monthNames[m];
+  document.getElementById("panelTotal").textContent = total===null ? "未確定" : fmt(total);
+  document.getElementById("panelSub").textContent = monthSubtitles[m] || "";
+
+  const delta = computeDelta(m);
+  const deltaEl = document.getElementById("panelDelta");
+  deltaEl.textContent = delta.text;
+  deltaEl.className = "mdelta " + delta.cls;
+
+  renderTally(m);
+  renderLedger(m);
+  renderBars();
+
+  // stamp re-play animation
+  const stamp = document.getElementById("heroStamp");
+  stamp.style.animation = "none";
+  requestAnimationFrame(() => { stamp.style.animation = ""; });
+}
+
+loadData();
+</script>
+
+</body>
+</html>

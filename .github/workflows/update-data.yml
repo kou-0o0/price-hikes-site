@@ -1,0 +1,38 @@
+name: 値上げデータを自動更新
+
+on:
+  schedule:
+    # UTC基準。日本時間の毎月1日9:00頃と16日9:00頃に実行（帝国データバンクの
+    # レポートは月末〜月初に公開されることが多いため、月2回チェックします）
+    - cron: "0 0 1,16 * *"
+  workflow_dispatch: {}   # 「Actions」タブから手動実行もできるようにする
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: Pythonをセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: スクレイパーを実行してdata.jsonを更新
+        run: python3 scripts/fetch_tdb.py
+
+      - name: 変更があればコミット＆プッシュ
+        run: |
+          if git diff --quiet -- data/data.json; then
+            echo "変更なし"
+          else
+            git config user.name "price-hikes-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/data.json
+            git commit -m "chore: 値上げデータを自動更新 ($(date -u +%Y-%m-%d))"
+            git push
+          fi

@@ -1,0 +1,3 @@
+# scripts/fetch_tdb.py は Python 標準ライブラリのみで動作します。
+# （urllib, re, json, pathlib のみ）
+# 将来 requests / beautifulsoup4 などを使う場合はここに追記してください。
